@@ -19,10 +19,10 @@ class ProjectsSection extends StatelessWidget {
     final isMobile = Responsive.isMobile(context);
 
     final projects = <_ProjectEntry>[
-      for (final item in data.clientProjects)
-        _ProjectEntry(item: item, projectType: 'Client Project'),
       for (final item in data.personalProjects)
         _ProjectEntry(item: item, projectType: 'Personal Showcase'),
+      for (final item in data.clientProjects)
+        _ProjectEntry(item: item, projectType: 'Client Project'),
     ];
 
     return Container(
