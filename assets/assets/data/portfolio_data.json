@@ -2,15 +2,15 @@
   "hero": {
     "greeting": "Hi, I am",
     "name": "Anuket Kumar",
-    "role": "Flutter Developer",
-    "description": "Flutter Developer with 3+ years of experience building cross-platform apps for international clients across sports-tech, fintech, smart-city, healthcare, and e-commerce. Expert in Clean Architecture, BLoC/Riverpod, real-time SSE systems, custom visualizations, and scalable monorepo design \u2014 consistently delivering polished, production-grade apps on Android, iOS, and Flutter Web.",
+    "role": "Senior Software Engineer",
+    "description": "Senior Software Engineer with 3+ years of experience building cross-platform apps for international clients across sports-tech, fintech, smart-city, healthcare, and e-commerce. Expert in Clean Architecture, BLoC/Riverpod, real-time SSE systems, custom visualizations, and scalable monorepo design \u2014 consistently delivering polished, production-grade apps on Android, iOS, and Flutter Web.",
     "buttonText": "Check out my work!",
     "resumeLink": "https://drive.google.com/file/d/1Xr0fr_0vQCbzrBYYAE1I6LCgz6Ey43p0/view?usp=drivesdk",
     "imagePath": "assets/images/my_pic.webp"
   },
   "about": {
     "sectionTitle": "About Me",
-    "description1": "I am a Flutter Developer with 3+ years of experience architecting and shipping production-grade cross-platform applications for international clients. My expertise spans Clean Architecture, BLoC/Riverpod state management, real-time data systems, and custom UI visualizations \u2014 delivering pixel-perfect apps across Android, iOS, and Flutter Web.",
+    "description1": "I am a Senior Software Engineer specialising in Flutter, with 3+ years of experience architecting and shipping production-grade cross-platform applications for international clients. My expertise spans Clean Architecture, BLoC/Riverpod state management, real-time data systems, and custom UI visualizations \u2014 delivering pixel-perfect apps across Android, iOS, and Flutter Web.",
     "description2": "Beyond writing code, I actively lead code reviews, drive engineering best practices, and collaborate closely with designers, backend engineers, and QA in Agile sprints. I leverage AI tools like Claude and GitHub Copilot to shorten iteration cycles and continuously push the quality bar higher.",
     "skills": [
       "Flutter (Android, iOS, Web)",
@@ -251,7 +251,7 @@
     "jobs": [
       {
         "company": "FiftyFive Technologies",
-        "role": "Flutter Developer",
+        "role": "Senior Software Engineer",
         "duration": "April 2023 - Present",
         "location": "Remote",
         "description": [
