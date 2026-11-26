@@ -131,6 +131,8 @@ class _CategoryCardState extends State<_CategoryCard>
         return Icons.palette_rounded;
       case 'build':
         return Icons.build_circle_rounded;
+      case 'ai':
+        return Icons.auto_awesome_rounded;
       default:
         return Icons.code_rounded;
     }

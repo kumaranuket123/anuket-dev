@@ -55,6 +55,28 @@
         ]
       },
       {
+        "name": "AI-Assisted Development",
+        "icon": "ai",
+        "items": [
+          {
+            "name": "Claude Code",
+            "level": 90
+          },
+          {
+            "name": "Custom Agents & Skills",
+            "level": 80
+          },
+          {
+            "name": "MCP Integrations",
+            "level": 80
+          },
+          {
+            "name": "Spec-driven (AGENTS.md / CLAUDE.md)",
+            "level": 85
+          }
+        ]
+      },
+      {
         "name": "State Management",
         "icon": "layers",
         "items": [
@@ -355,7 +377,8 @@
           "Push pipeline: a notification row insert fires a database trigger, which calls an Edge Function that sends the message through FCM.",
           "Phased end-to-end encryption where the server only holds public keys and sealed values, and private keys stay in the device's secure store.",
           "Fixed silent crashes in the home-screen widget's background sync in release builds by correcting a Supabase initialization check, registering plugins in the background handler and logging failures.",
-          "Notifications are shown on the phone with chat push stacking, delivered ticks and tap-to-open navigation, and a privacy-policy sync agent keeps the policy matched to what the app does."
+          "Notifications are shown on the phone with chat push stacking, delivered ticks and tap-to-open navigation, and a custom Claude agent keeps the privacy policy matched to what the app does.",
+          "Built AI-assisted and human-reviewed: Claude Code driven by AGENTS.md project instructions, with Supabase and Figma reached through MCP servers."
         ],
         "features": [
           "Pairing with Google sign-in and expiring invite codes, one couple per account.",
@@ -391,7 +414,8 @@
           "go_router",
           "Supabase",
           "Firebase Cloud Messaging",
-          "Hive"
+          "Hive",
+          "Claude Code"
         ],
         "githubLink": "https://github.com/kumaranuket123/usync",
         "externalLink": "",
