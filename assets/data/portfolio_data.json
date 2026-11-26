@@ -117,6 +117,14 @@
           {
             "name": "Agile / Scrum",
             "level": 85
+          },
+          {
+            "name": "Offline-first (Outbox Sync)",
+            "level": 85
+          },
+          {
+            "name": "Cryptography / E2EE",
+            "level": 75
           }
         ]
       },
@@ -143,6 +151,14 @@
           {
             "name": "Hive",
             "level": 85
+          },
+          {
+            "name": "Supabase RLS & Edge Functions",
+            "level": 85
+          },
+          {
+            "name": "Drift (SQLite)",
+            "level": 75
           }
         ]
       },
@@ -216,6 +232,14 @@
           },
           {
             "name": "Deep Links",
+            "level": 75
+          },
+          {
+            "name": "Background Work (WorkManager)",
+            "level": 75
+          },
+          {
+            "name": "Android Home-Screen Widgets",
             "level": 75
           }
         ]
@@ -422,6 +446,58 @@
         "androidDownloadLink": "https://drive.google.com/file/d/1TRvnxwQlQz8xuEn5t5AK5-2bnoFBC6q4/view?usp=drive_link",
         "iosDownloadLink": "",
         "imageUrl": "https://youtu.be/iwbysfeeNBg"
+      },
+      {
+        "id": "tubeflow",
+        "title": "TubeFlow",
+        "description": "An Android app that watches for videos you record with the normal Camera app and uploads them straight to your YouTube channel as private videos, then files them into a playlist you choose. No backend: videos go phone to YouTube only.",
+        "fullDescription": "TubeFlow is a personal video-automation app for Android (Flutter). It detects new recordings through MediaStore, uploads them to YouTube with resumable chunked uploads, verifies they are private, and adds them to the selected playlist. Uploads are private by default (unlisted optional, never public), survive restarts through a persistent queue, and respect Wi-Fi-only and charging-only rules. There is no backend and no analytics. Access is by invitation: to use the app, ask the developer to enable your Google account first.",
+        "userHighlights": [
+          "Access is by invitation: download the APK, then ask the developer to enable your Google account before signing in.",
+          "Record with your normal Camera app; new videos are detected and uploaded automatically.",
+          "Private by default (unlisted optional, never public), added to a playlist you pick.",
+          "Sign in with Google; tokens stay in the device's Keystore-backed storage.",
+          "Uploads continue in the background with a progress notification and resume after restarts or lost connections.",
+          "Wi-Fi-only and charging-only rules, with an optional 5G allowance.",
+          "Multi-select videos to upload manually or switch between private and unlisted; deleting originals is optional and always confirmed."
+        ],
+        "developerHighlights": [
+          "Feature-first clean architecture (domain, data, presentation) with Riverpod and go_router; no backend.",
+          "Google OAuth 2.0 with PKCE and no client secret, refreshing tokens about a minute before expiry and forcing re-auth when refresh fails.",
+          "Chunked resumable uploader (8 MiB chunks) that persists the session URI and queries the upload status after errors; the YouTube id is saved right after upload so a playlist failure never re-uploads.",
+          "Persistent upload queue in Drift (SQLite) with duplicate protection, retry limits and a per-item pipeline: prepare, upload, verify private, add to playlist.",
+          "Runs across multiple Flutter engines (UI, foreground service, WorkManager); each opens its own Drift connection and a database lease ensures only one engine runs the queue.",
+          "Kotlin method channel for MediaStore queries, ContentObserver and user-confirmed delete requests, plus a local Flutter plugin that detects 5G for the network rules.",
+          "Built AI-assisted and human-reviewed with Claude Code, guided by a CLAUDE.md architecture guide and a phased plan."
+        ],
+        "features": [
+          "Google sign-in with PKCE and secure token storage.",
+          "Playlist picker with private or unlisted uploads.",
+          "Automatic MediaStore detection of new recordings, plus manual scan and multi-select upload.",
+          "Persistent queue that survives restarts, with duplicate protection.",
+          "Resumable chunked uploads with backoff.",
+          "Foreground service, progress notification and WorkManager periodic scan and resume.",
+          "Wi-Fi-only, charging-only and 5G rules.",
+          "Optional, user-confirmed deletion of originals."
+        ],
+        "screenshots": [],
+        "techStack": [
+          "Flutter",
+          "Dart",
+          "Riverpod",
+          "go_router",
+          "Drift",
+          "Dio",
+          "WorkManager",
+          "Google OAuth (PKCE)",
+          "YouTube Data API",
+          "Kotlin",
+          "Claude Code"
+        ],
+        "githubLink": "https://github.com/kumaranuket123/TubeFlow",
+        "externalLink": "",
+        "imageUrl": "",
+        "androidDownloadLink": "https://drive.google.com/file/d/1vTLqrQZx6CIXNZBAmduo1pMc7OblcLEv/view?usp=sharing"
       },
       {
         "id": "lend-mate",
