@@ -42,7 +42,7 @@ class HeroSection extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Flutter Developer • Available for work',
+              'Senior Software Engineer • Available for work',
               style: GoogleFonts.inter(
                 color: AppColors.primary,
                 fontSize: 13,

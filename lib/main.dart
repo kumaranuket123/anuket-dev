@@ -54,7 +54,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Anuket | Flutter Developer',
+      title: 'Anuket | Senior Software Engineer',
       debugShowCheckedModeBanner: false,
       theme: _theme,
       routerConfig: _router,
