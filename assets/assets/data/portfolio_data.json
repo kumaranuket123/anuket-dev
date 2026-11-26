@@ -55,6 +55,28 @@
         ]
       },
       {
+        "name": "AI-Assisted Development",
+        "icon": "ai",
+        "items": [
+          {
+            "name": "Claude Code",
+            "level": 90
+          },
+          {
+            "name": "Custom Agents & Skills",
+            "level": 80
+          },
+          {
+            "name": "MCP Integrations",
+            "level": 80
+          },
+          {
+            "name": "Spec-driven (AGENTS.md / CLAUDE.md)",
+            "level": 85
+          }
+        ]
+      },
+      {
         "name": "State Management",
         "icon": "layers",
         "items": [
@@ -95,6 +117,14 @@
           {
             "name": "Agile / Scrum",
             "level": 85
+          },
+          {
+            "name": "Offline-first (Outbox Sync)",
+            "level": 85
+          },
+          {
+            "name": "Cryptography / E2EE",
+            "level": 75
           }
         ]
       },
@@ -121,6 +151,14 @@
           {
             "name": "Hive",
             "level": 85
+          },
+          {
+            "name": "Supabase RLS & Edge Functions",
+            "level": 85
+          },
+          {
+            "name": "Drift (SQLite)",
+            "level": 75
           }
         ]
       },
@@ -194,6 +232,14 @@
           },
           {
             "name": "Deep Links",
+            "level": 75
+          },
+          {
+            "name": "Background Work (WorkManager)",
+            "level": 75
+          },
+          {
+            "name": "Android Home-Screen Widgets",
             "level": 75
           }
         ]
@@ -333,11 +379,13 @@
       {
         "id": "usync",
         "title": "Usync",
-        "description": "A private mobile app for two. Couples share a live drawing canvas, send touch that vibrates their partner's phone, share moods, keep memories and track special dates, all protected by end-to-end encryption.",
-        "fullDescription": "Usync is a private Android and iOS app (Flutter, portrait-only) for couples. It reminds both partners about the dates that matter and gives long-distance couples small, everyday ways to feel close: a live shared canvas, real-time touch that vibrates the partner's phone, shared moods, a question of the day, couple games, memories and a shared timeline. Moods, answers, drawings, pictures, location and timeline dates are end-to-end encrypted with a key only the two partners hold, and there are no ads or third-party analytics.",
+        "description": "A private mobile app for two. Couples chat with disappearing end-to-end encrypted messages, share a live drawing canvas, send touch that vibrates their partner's phone, play games together, share moods, keep memories and track special dates \u2014 with no ads or third-party analytics.",
+        "fullDescription": "Usync is a private Android and iOS app (Flutter, portrait-only) for couples. It reminds both partners about the dates that matter and gives long-distance couples small, everyday ways to feel close: a private chat, a live shared canvas, real-time touch that vibrates the partner's phone, shared moods, a question of the day, six couple games, memories and a shared timeline. Chat messages, moods, answers, drawings, pictures, location and timeline dates are end-to-end encrypted with a key only the two partners hold, and there are no ads or third-party analytics.",
         "userHighlights": [
           "Pair with your partner using Google sign-in and a 4-character invite code that expires after 24 hours.",
+          "Chat privately with text, photos and voice notes, with delivery and read ticks, swipe-to-reply and an optional vanish timer; screenshots are blocked on Android.",
           "Press and hold to make your partner's phone vibrate in real time, and draw together on a live shared canvas.",
+          "Play together: Tic-Tac-Toe, Would you rather, How well do you know me?, Conversation cards, a live Slap fight (with hug and kiss replies) and a turn-based Pen fight.",
           "Share moods and see how in sync you were over the last 7 days; a partner's question-of-the-day answer stays hidden until you answer too.",
           "Never miss a special date: countdowns and reminders for both partners, optionally repeating yearly.",
           "Long-distance mode shows the distance apart and a shared 'next time we meet' countdown.",
@@ -347,26 +395,40 @@
           "Clean architecture (domain, data, presentation) with BLoC state management, GetIt dependency injection and go_router navigation.",
           "Supabase backend: Postgres with row-level security scoped per couple, Realtime, Storage, RPCs and Edge Functions. State changes go through RPCs rather than direct writes.",
           "Presence, touch events and live canvas strokes share one private Realtime channel per couple; finished strokes are persisted to the database. Touch ends when the partner's Presence leaves, since Realtime has no disconnect hook.",
+          "Private chat where the history lives on the phones in encrypted Hive boxes and the server is only a mailbox: rows are deleted once the partner's phone acks them, and receipts, deletes and clears travel as sealed control messages through an offline outbox.",
+          "Realtime couple games on one session model: Slap fight over Broadcast events, and a Pen fight with a slingshot flick, symmetric obstacle layouts and Easy/Normal/Hard difficulty synced between both phones.",
           "Hidden-until-answered answers enforced server-side: a server function returns the partner's answer only once the caller has answered.",
           "Push pipeline: a notification row insert fires a database trigger, which calls an Edge Function that sends the message through FCM.",
           "Phased end-to-end encryption where the server only holds public keys and sealed values, and private keys stay in the device's secure store.",
-          "Fixed silent crashes in the home-screen widget's background sync in release builds by correcting a Supabase initialization check, registering plugins in the background handler and logging failures."
+          "Fixed silent crashes in the home-screen widget's background sync in release builds by correcting a Supabase initialization check, registering plugins in the background handler and logging failures.",
+          "Notifications are shown on the phone with chat push stacking, delivered ticks and tap-to-open navigation, and a custom Claude agent keeps the privacy policy matched to what the app does.",
+          "Built AI-assisted and human-reviewed: Claude Code driven by AGENTS.md project instructions, with Supabase and Figma reached through MCP servers."
         ],
         "features": [
           "Pairing with Google sign-in and expiring invite codes, one couple per account.",
           "Real-time touch sync and a shared live drawing canvas.",
-          "Moods with 7-day sync insights, question of the day, and couple games: Tic-Tac-Toe, Would you rather, How well do you know me? and Conversation cards.",
-          "Memories, timeline and special dates, shared bucket list and daily streaks.",
+          "Private end-to-end encrypted chat: text, photos and voice notes, delivery/read ticks, swipe-to-reply with jump-to-original, delete for me or everyone, clear chat, photo gallery, day labels, unread badge and an optional shared vanish timer.",
+          "Moods with 7-day sync insights and a question of the day.",
+          "Six couple games: Tic-Tac-Toe, Would you rather, How well do you know me?, Conversation cards (shareable in chat), live Slap fight with hug and kiss replies and sounds, and Pen fight with three difficulty levels.",
+          "Memories, timeline with custom special dates and local reminders, shared bucket list and daily streaks.",
           "Together and Long-distance relationship modes with optional location sharing (the partner is always notified).",
-          "Push notifications, Android Live Doodle widget, offline support with sync on reconnect, and five themes.",
-          "End-to-end encryption, biometric or screen-lock app lock, no ads and no third-party analytics."
+          "Push notifications with an in-app notification list, Android Live Doodle widget, offline support with an outbox that syncs on reconnect, and five themes.",
+          "End-to-end encryption, Android screenshot blocking in chat, biometric or screen-lock app lock, no ads and no third-party analytics."
         ],
         "screenshots": [
-          "assets/images/usync/touch_sync.webp",
+          "assets/images/usync/home.webp",
+          "assets/images/usync/notifications.webp",
+          "assets/images/usync/touch.webp",
+          "assets/images/usync/location.webp",
           "assets/images/usync/mood.webp",
+          "assets/images/usync/question.webp",
+          "assets/images/usync/games.webp",
+          "assets/images/usync/memories.webp",
+          "assets/images/usync/activity.webp",
+          "assets/images/usync/profile.webp",
           "assets/images/usync/canvas.webp",
-          "assets/images/usync/question_lock.webp",
-          "assets/images/usync/timeline.webp"
+          "assets/images/usync/slap_fight.webp",
+          "assets/images/usync/pen_fight.webp"
         ],
         "techStack": [
           "Flutter",
@@ -376,13 +438,66 @@
           "go_router",
           "Supabase",
           "Firebase Cloud Messaging",
-          "Hive"
+          "Hive",
+          "Claude Code"
         ],
         "githubLink": "https://github.com/kumaranuket123/usync",
         "externalLink": "",
         "androidDownloadLink": "https://drive.google.com/file/d/1TRvnxwQlQz8xuEn5t5AK5-2bnoFBC6q4/view?usp=drive_link",
         "iosDownloadLink": "",
         "imageUrl": "https://youtu.be/iwbysfeeNBg"
+      },
+      {
+        "id": "tubeflow",
+        "title": "TubeFlow",
+        "description": "An Android app that watches for videos you record with the normal Camera app and uploads them straight to your YouTube channel as private videos, then files them into a playlist you choose. No backend: videos go phone to YouTube only.",
+        "fullDescription": "TubeFlow is a personal video-automation app for Android (Flutter). It detects new recordings through MediaStore, uploads them to YouTube with resumable chunked uploads, verifies they are private, and adds them to the selected playlist. Uploads are private by default (unlisted optional, never public), survive restarts through a persistent queue, and respect Wi-Fi-only and charging-only rules. There is no backend and no analytics. Access is by invitation: to use the app, ask the developer to enable your Google account first.",
+        "userHighlights": [
+          "Access is by invitation: download the APK, then ask the developer to enable your Google account before signing in.",
+          "Record with your normal Camera app; new videos are detected and uploaded automatically.",
+          "Private by default (unlisted optional, never public), added to a playlist you pick.",
+          "Sign in with Google; tokens stay in the device's Keystore-backed storage.",
+          "Uploads continue in the background with a progress notification and resume after restarts or lost connections.",
+          "Wi-Fi-only and charging-only rules, with an optional 5G allowance.",
+          "Multi-select videos to upload manually or switch between private and unlisted; deleting originals is optional and always confirmed."
+        ],
+        "developerHighlights": [
+          "Feature-first clean architecture (domain, data, presentation) with Riverpod and go_router; no backend.",
+          "Google OAuth 2.0 with PKCE and no client secret, refreshing tokens about a minute before expiry and forcing re-auth when refresh fails.",
+          "Chunked resumable uploader (8 MiB chunks) that persists the session URI and queries the upload status after errors; the YouTube id is saved right after upload so a playlist failure never re-uploads.",
+          "Persistent upload queue in Drift (SQLite) with duplicate protection, retry limits and a per-item pipeline: prepare, upload, verify private, add to playlist.",
+          "Runs across multiple Flutter engines (UI, foreground service, WorkManager); each opens its own Drift connection and a database lease ensures only one engine runs the queue.",
+          "Kotlin method channel for MediaStore queries, ContentObserver and user-confirmed delete requests, plus a local Flutter plugin that detects 5G for the network rules.",
+          "Built AI-assisted and human-reviewed with Claude Code, guided by a CLAUDE.md architecture guide and a phased plan."
+        ],
+        "features": [
+          "Google sign-in with PKCE and secure token storage.",
+          "Playlist picker with private or unlisted uploads.",
+          "Automatic MediaStore detection of new recordings, plus manual scan and multi-select upload.",
+          "Persistent queue that survives restarts, with duplicate protection.",
+          "Resumable chunked uploads with backoff.",
+          "Foreground service, progress notification and WorkManager periodic scan and resume.",
+          "Wi-Fi-only, charging-only and 5G rules.",
+          "Optional, user-confirmed deletion of originals."
+        ],
+        "screenshots": [],
+        "techStack": [
+          "Flutter",
+          "Dart",
+          "Riverpod",
+          "go_router",
+          "Drift",
+          "Dio",
+          "WorkManager",
+          "Google OAuth (PKCE)",
+          "YouTube Data API",
+          "Kotlin",
+          "Claude Code"
+        ],
+        "githubLink": "https://github.com/kumaranuket123/TubeFlow",
+        "externalLink": "",
+        "imageUrl": "",
+        "androidDownloadLink": "https://drive.google.com/file/d/1vTLqrQZx6CIXNZBAmduo1pMc7OblcLEv/view?usp=sharing"
       },
       {
         "id": "lend-mate",
